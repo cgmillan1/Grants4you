@@ -26,18 +26,6 @@ a{color:inherit}
 button{font:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
-/* ---------- Intro overlay ---------- */
-#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(1200px 700px at 50% 40%,var(--navy3),var(--navy) 70%);color:#fff;transition:opacity .9s ease, visibility .9s}
-#intro.done{opacity:0;visibility:hidden}
-.intro-inner{text-align:center;padding:24px}
-.intro-house{width:120px;height:120px;margin:0 auto 18px}
-.intro-house path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s ease forwards .2s}
-.intro-house .door{animation-delay:1s}
-@keyframes draw{to{stroke-dashoffset:0}}
-.intro-hi{font-family:'Great Vibes',cursive;font-size:clamp(46px,9vw,84px);color:var(--gold2);opacity:0;transform:translateY(14px);animation:rise 1s ease forwards 1.2s}
-.intro-sub{letter-spacing:.32em;text-transform:uppercase;font-size:12px;opacity:0;animation:rise .9s ease forwards 1.8s;color:#cfd8e8}
-.intro-skip{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 18px;font-size:13px;opacity:.75}
-@keyframes rise{to{opacity:1;transform:none}}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:var(--navy)}
@@ -191,151 +179,161 @@ footer p{margin:0 0 8px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ---------- Intro: family photo inside a house that opens into the page ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(1200px 700px at 50% 40%,var(--navy3),var(--navy) 70%);overflow:hidden;transition:opacity .8s ease .5s,visibility 0s linear 1.3s}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+.i-sparks{position:absolute;inset:0;pointer-events:none}
+.i-sparks i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold2);opacity:0;animation:spark 3.4s ease-out infinite}
+@keyframes spark{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translateY(-60px) scale(1.2)}}
+.i-photo{position:absolute;inset:0;background:var(--navy2) center/cover no-repeat;
+  --s:min(34vmin,240px);
+  clip-path:polygon(50% calc(42% - var(--s)*.62),calc(50% + var(--s)*.56) calc(42% - var(--s)*.08),calc(50% + var(--s)*.56) calc(42% + var(--s)*.56),calc(50% - var(--s)*.56) calc(42% + var(--s)*.56),calc(50% - var(--s)*.56) calc(42% - var(--s)*.08));
+  opacity:0;transform:scale(1.18);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1),transform 6s ease-out,opacity .9s ease}
+#intro.show .i-photo{opacity:1;transform:scale(1)}
+#intro.open .i-photo{clip-path:polygon(50% -2%,102% -2%,102% 102%,-2% 102%,-2% -2%)}
+.i-house{position:absolute;left:50%;top:42%;--s:min(34vmin,240px);width:calc(var(--s)*1.4);height:calc(var(--s)*1.4);transform:translate(-50%,-50%);overflow:visible;transition:opacity .5s}
+.i-house path{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.5s cubic-bezier(.6,0,.3,1) forwards .25s;filter:drop-shadow(0 0 6px rgba(241,212,138,.55))}
+#intro.open .i-house{opacity:0}
+@keyframes draw{to{stroke-dashoffset:0}}
+.i-text{position:absolute;left:0;right:0;top:calc(42% + min(34vmin,240px)*.68);text-align:center;color:#fff;padding:0 18px;transition:opacity .5s, transform .8s}
+.intro-hi{font-family:'Great Vibes',cursive;font-size:clamp(40px,8vw,76px);color:var(--gold2);line-height:1.05;opacity:0;transform:translateY(14px);text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.intro-sub{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:#d7e0ee;margin-top:10px;opacity:0;transform:translateY(10px)}
+#intro.show .intro-hi{animation:rise 1s ease forwards .35s}
+#intro.show .intro-sub{animation:rise .9s ease forwards .85s}
+#intro.open .i-text{opacity:0;transform:translateY(-20px)}
+@keyframes rise{to{opacity:1;transform:none}}
+.intro-skip{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 18px;font-size:13px;opacity:.75;z-index:2}
+.hero-photo{transform:scale(1.06)}
+/* Language switch */
+.lang{position:absolute;top:18px;right:18px;z-index:5;display:flex;background:rgba(11,31,58,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px}
+.lang button{border:0;background:none;color:#fff;font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px;min-width:44px}
+.lang button.on{background:#fff;color:var(--navy)}
+#intro .lang{top:18px;right:18px}
 </style>
 </head>
 <body>
 
-<!-- Intro animation -->
 <div id="intro" aria-hidden="true">
-  <div class="intro-inner">
-    <svg class="intro-house" viewBox="0 0 120 120"><path d="M14 58 L60 18 L106 58"/><path d="M26 50 V102 H94 V50"/><path class="door" d="M52 102 V76 H68 V102"/></svg>
-    <div class="intro-hi">Welcome home, Belinha</div>
-    <div class="intro-sub">Your Utah home search</div>
+  <div class="i-photo" id="introPhoto"></div>
+  <div class="i-sparks" id="sparks"></div>
+  <svg class="i-house" viewBox="-70 -70 140 140"><path d="M-62 -6 L0 -62 L62 -6"/><path d="M-56 -11 V56 H56 V-11"/></svg>
+  <div class="i-text">
+    <div class="intro-hi" data-i="introHi"></div>
+    <div class="intro-sub" data-i="introSub"></div>
   </div>
-  <button class="intro-skip" onclick="endIntro()">Skip</button>
+  <button class="intro-skip" onclick="endIntro()" data-i="skip"></button>
 </div>
 
-<!-- Hero -->
 <header class="hero">
   <div class="hero-photo" id="heroPhoto"></div>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="pt">PT</button></div>
   <div class="wrap">
-    <span class="eyebrow reveal">🏡 Prepared for Belinha Owens · North Salt Lake to Ogden</span>
-    <h1 class="reveal">Your first home, with <em>$0 down</em>.</h1>
-    <p class="lead reveal">Your family's VA loan lets you buy with no down payment. On a brand new home, Utah adds up to <strong>$20,000</strong> more. Below are the homes that are for sale right now, sorted by what you'd pay each month.</p>
+    <span class="eyebrow reveal" data-i="eyebrow"></span>
+    <h1 class="reveal" data-h="h1"></h1>
+    <p class="lead reveal" data-h="lead"></p>
     <div class="hero-stats reveal">
-      <div class="stat"><b>$0</b><span>down payment with VA</span></div>
-      <div class="stat"><b>$20K</b><span>Utah help on new homes</span></div>
-      <div class="stat"><b>No PMI</b><span>no mortgage insurance</span></div>
-      <div class="stat"><b id="statCount">0</b><span>homes available now</span></div>
+      <div class="stat"><b data-i="s1b"></b><span data-i="s1"></span></div>
+      <div class="stat"><b data-i="s2b"></b><span data-i="s2"></span></div>
+      <div class="stat"><b data-i="s3b"></b><span data-i="s3"></span></div>
+      <div class="stat"><b id="statCount">0</b><span data-i="s4"></span></div>
     </div>
     <div class="hero-ctas reveal">
-      <a href="#homes" class="pill">See the homes ↓</a>
-      <a href="#how" class="pill ghost">How it works</a>
+      <a href="#homes" class="pill" data-i="ctaHomes"></a>
+      <a href="#how" class="pill ghost" data-i="ctaHow"></a>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
 </header>
 
-<!-- Benefits -->
 <section id="how">
   <div class="wrap">
-    <div class="kicker reveal">How you can afford it</div>
-    <h2 class="reveal">Three things working in your favor</h2>
-    <p class="sub reveal">You don't need to save for years. Here is how your family can buy, and why your monthly payment can stay lower than you might think.</p>
+    <div class="kicker reveal" data-i="howK"></div>
+    <h2 class="reveal" data-i="howH"></h2>
+    <p class="sub reveal" data-i="howSub"></p>
     <div class="grid3">
-      <div class="benefit reveal">
-        <div class="ic navy">🎖️</div>
-        <div class="big">$0 down</div>
-        <h3>The VA loan</h3>
-        <p>Because your husband serves, you can buy with <strong>no down payment</strong> and <strong>no monthly mortgage insurance</strong>, which can save $300+ a month compared with a regular loan. If he has a VA disability rating, the one-time VA funding fee is waived too.</p>
-      </div>
-      <div class="benefit reveal">
-        <div class="ic gold">🏗️</div>
-        <div class="big">+$20,000</div>
-        <h3>Utah's new home program</h3>
-        <p>On a <strong>brand new home priced $450,000 or less</strong>, Utah gives first-time buyers up to $20,000 at 0% interest with <strong>no monthly payment</strong>. You only pay it back if you sell or refinance, and nothing if you keep the home 30 years. It works together with the VA loan.</p>
-      </div>
-      <div class="benefit reveal">
-        <div class="ic pink">🤝</div>
-        <div class="big">Up to 4%</div>
-        <h3>Sellers can pay your costs</h3>
-        <p>With VA, the seller or builder can pay up to 4% toward your closing costs and fees. Several homes below already offer <strong>$10,000 to $30,000</strong> in builder or seller credits, so you may bring very little to closing.</p>
-      </div>
+      <div class="benefit reveal"><div class="ic navy">🎖️</div><div class="big" data-i="b1big"></div><h3 data-i="b1h"></h3><p data-h="b1p"></p></div>
+      <div class="benefit reveal"><div class="ic gold">🏗️</div><div class="big" data-i="b2big"></div><h3 data-i="b2h"></h3><p data-h="b2p"></p></div>
+      <div class="benefit reveal"><div class="ic pink">🤝</div><div class="big" data-i="b3big"></div><h3 data-i="b3h"></h3><p data-h="b3p"></p></div>
     </div>
-    <div class="note reveal">💡 <strong>Good to know:</strong> The $20K program requires living in Utah for 12 months in a row before closing, and it only applies to new homes. If you moved here recently, the VA loan still lets you buy any home below with $0 down.</div>
-
+    <div class="note reveal" data-h="note"></div>
     <div class="steps">
-      <div class="step reveal"><h4>Get the COE</h4><p>Your husband requests his VA Certificate of Eligibility. It takes minutes online.</p></div>
-      <div class="step reveal"><h4>Get pre-approved</h4><p>I connect you with a lender who does VA loans and the Utah $20K program.</p></div>
-      <div class="step reveal"><h4>Tour your favorites</h4><p>Tap ❤️ the homes you like below and text me. I'll set up the tours.</p></div>
-      <div class="step reveal"><h4>Offer and close</h4><p>I negotiate builder and seller credits so you keep your savings.</p></div>
+      <div class="step reveal"><h4 data-i="st1h"></h4><p data-i="st1p"></p></div>
+      <div class="step reveal"><h4 data-i="st2h"></h4><p data-i="st2p"></p></div>
+      <div class="step reveal"><h4 data-i="st3h"></h4><p data-i="st3p"></p></div>
+      <div class="step reveal"><h4 data-i="st4h"></h4><p data-i="st4p"></p></div>
     </div>
   </div>
 </section>
 
-<!-- Home finder -->
 <section id="homes">
   <div class="wrap">
-    <div class="kicker reveal">Available now</div>
-    <h2 class="reveal">Find a home by monthly payment</h2>
-    <p class="sub reveal">Slide to the payment that feels comfortable. Each estimate already includes principal, interest, property taxes, insurance and HOA, with $0 down. Tap any home to see photos and the full breakdown.</p>
+    <div class="kicker reveal" data-i="homesK"></div>
+    <h2 class="reveal" data-i="homesH"></h2>
+    <p class="sub reveal" data-i="homesSub"></p>
   </div>
-
   <div class="finder">
     <div class="wrap">
       <div class="f-budget">
-        <label class="f-label" for="budget">Max monthly payment</label>
-        <div class="budget-val"><span id="budgetOut">$3,200</span> <small>/ month</small></div>
+        <label class="f-label" for="budget" data-i="fBudget"></label>
+        <div class="budget-val"><span id="budgetOut">$3,200</span> <small data-i="perMonth"></small></div>
         <input id="budget" type="range" min="1800" max="3600" step="50" value="3200">
       </div>
       <div>
-        <span class="f-label">Type of home</span>
+        <span class="f-label" data-i="fType"></span>
         <div class="seg" id="typeSeg">
-          <button data-v="all" class="on">All</button>
-          <button data-v="new">New + $20K</button>
-          <button data-v="resale">Existing</button>
+          <button data-v="all" class="on" data-i="tAll"></button>
+          <button data-v="new" data-i="tNew"></button>
+          <button data-v="resale" data-i="tResale"></button>
         </div>
       </div>
       <div>
-        <label class="f-label" for="beds">Bedrooms</label>
-        <select id="beds"><option value="0">Any</option><option value="3">3+</option><option value="4">4+</option></select>
+        <label class="f-label" for="beds" data-i="fBeds"></label>
+        <select id="beds"><option value="0" data-i="any"></option><option value="3">3+</option><option value="4">4+</option></select>
       </div>
       <div>
-        <label class="f-label" for="city">City</label>
-        <select id="city"><option value="">All cities</option></select>
+        <label class="f-label" for="city" data-i="fCity"></label>
+        <select id="city"><option value="" data-i="allCities"></option></select>
       </div>
       <div>
-        <span class="f-label">Options</span>
-        <label class="toggle"><input type="checkbox" id="use20" checked> Apply $20K on new homes</label>
-        <label class="toggle"><input type="checkbox" id="hideShort"> Hide short sales</label>
+        <span class="f-label" data-i="fOpts"></span>
+        <label class="toggle"><input type="checkbox" id="use20" checked> <span data-i="use20"></span></label>
+        <label class="toggle"><input type="checkbox" id="hideShort"> <span data-i="hideShort"></span></label>
       </div>
     </div>
   </div>
-
   <div class="wrap">
     <div class="count" id="count"></div>
     <div class="cards" id="cards"></div>
-    <div class="empty" id="empty" hidden>No homes match that payment yet. Try moving the slider up a little, or text me and I'll keep watching for new listings.</div>
+    <div class="empty" id="empty" hidden data-i="empty"></div>
   </div>
 </section>
 
-<!-- Assumable -->
 <section>
   <div class="wrap">
     <div class="assume reveal">
       <div>
-        <div class="kicker" style="color:var(--pink2)">A military insider tip</div>
-        <h2>Take over someone's 3% VA loan</h2>
-        <p>Many Hill AFB families bought between 2019 and 2022 with VA loans at 2.5% to 4%. When they sell, a VA buyer can sometimes <strong>assume that old low rate</strong>, and your husband's VA eligibility makes sellers more willing to agree. The catch is that you cover the gap between the price and the loan balance. These listings go fast, so I'll watch for them and text you the day one shows up.</p>
+        <div class="kicker" style="color:var(--pink2)" data-i="asK"></div>
+        <h2 data-i="asH"></h2>
+        <p data-h="asP"></p>
       </div>
       <div class="cmp">
-        <div><b>~$1,490</b><span>Assumed loan at 3.38%<br>(real Layton example)</span></div>
-        <div><b>~$2,520</b><span>Same home with a new<br>loan at today's rates</span></div>
+        <div><b>~$1,490</b><span data-h="as1"></span></div>
+        <div><b>~$2,520</b><span data-h="as2"></span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Contact -->
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="ring"><div class="in" id="headshot">CM</div></div>
     <p class="sig">Cristian</p>
     <div class="brand">MILLAN</div>
     <div class="brand2">REAL BROKER · UTAH HOME FOR SALE DEALS</div>
-    <p>Belinha, tell me which homes caught your eye and I'll set up the tours. I'll also confirm each home is still available and connect you with a VA lender who knows the $20K program.</p>
+    <p data-i="ctP"></p>
     <div class="pills">
-      <a class="pill" id="textBtn" href="sms:+18017194237">💬 Text me my favorites</a>
+      <a class="pill" id="textBtn" href="sms:+18017194237"></a>
       <a class="pill ghost" href="tel:+18017194237">📞 801-719-4237</a>
     </div>
   </div>
@@ -343,15 +341,14 @@ footer p{margin:0 0 8px}
 
 <footer>
   <div class="wrap">
-    <p><strong>About these numbers:</strong> Monthly payments are estimates, not a loan offer. They assume a 30-year VA loan at 6.75%, the 2.15% VA funding fee rolled into the loan, property tax of about 0.6% of the price per year, homeowners insurance of $100 to $125 a month, and the HOA dues shown on each listing. Your lender will give you exact numbers. The $20K program is run by Utah Housing Corporation, has limited funding and requires a participating lender.</p>
-    <p>Listings were checked on December 1, 2026 and can sell or change quickly. Short sales need the seller's bank to approve the price, so they take longer to close. Listing photos and details are from the listing brokerages via Zillow. This is general information, not financial or legal advice.</p>
+    <p data-h="f1"></p>
+    <p data-i="f2"></p>
     <p>Cristian Millan · Real Broker, LLC · Utah Home For Sale Deals · 801-719-4237 · Equal Housing Opportunity</p>
   </div>
 </footer>
 
-<a class="pill fab" id="fab" href="#homes">🏠 Homes</a>
+<a class="pill fab" id="fab" href="#homes" data-i="fab"></a>
 
-<!-- Modal -->
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="mbox" style="position:relative">
     <button class="close" onclick="closeModal()" aria-label="Close">✕</button>
@@ -365,8 +362,9 @@ footer p{margin:0 0 8px}
   </div>
 </div>
 
+<script src="i18n.js"></script>
 <script>
-/* ---------- Data (verified Dec 1, 2026) ---------- */
+{
 const Z='https://photos.zillowstatic.com/fp/';
 const z=(id,s)=>Z+id+(s||'-cc_ft_960.jpg');
 const HOMES=[
@@ -471,14 +469,34 @@ const HOMES=[
  url:'https://www.zillow.com/homedetails/658-Patterson-St-Ogden-UT-84403/11965651_zpid/',why:'Five bedrooms, remodeled in 2020 with a 2021 roof, and no HOA. Short sale, so expect a longer timeline. VA accepted.'}
 ];
 
+/* Their family photo: save it as family.jpg next to this page */
+const FAMILY='family.jpg', FALLBACK='../assets/home-exterior-1.webp';
+
+/* ---------- Language ---------- */
+let LANG=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+if(!I18N[LANG]){let saved='';try{saved=localStorage.getItem('belinhaLang')||''}catch(e){} LANG=I18N[saved]?saved:((navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en');}
+const T=()=>I18N[LANG];
+function applyLang(){
+  const t=T();
+  document.documentElement.lang=LANG==='pt'?'pt-BR':'en';
+  document.title=t.docTitle;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('[data-h]').forEach(el=>{const v=t[el.dataset.h];if(typeof v==='string')el.innerHTML=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+  try{localStorage.setItem('belinhaLang',LANG)}catch(e){}
+  const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u);
+  document.getElementById('budgetOut').textContent=$(state.max);
+  render();updateText();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.l;applyLang()}));
+const area=a=>T().areas[a]||a, inc=x=>T().inc[x]||x, why=h=>(T().why&&T().why[h.addr])||h.why, ty=x=>T()[x]||x;
+
 /* ---------- Payment math ---------- */
 const RATE=0.0675, FEE=0.0215, TAX=0.006;
 function payment(h,use20){
   const down=(h.t==='new'&&use20)?20000:0;
-  const loan=(h.price-down)*(1+FEE);
-  const r=RATE/12,n=360;
-  const pi=loan*r/(1-Math.pow(1+r,-n));
-  const tax=h.price*TAX/12, ins=h.type==='House'?125:100;
+  const loan=(h.price-down)*(1+FEE), r=RATE/12, n=360;
+  const pi=loan*r/(1-Math.pow(1+r,-n)), tax=h.price*TAX/12, ins=h.type==='House'?125:100;
   return {pi,tax,ins,hoa:h.hoa,total:pi+tax+ins+h.hoa,down};
 }
 const $=n=>'$'+Math.round(n).toLocaleString('en-US');
@@ -486,114 +504,126 @@ const $=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* ---------- Render ---------- */
 const state={max:3200,type:'all',beds:0,city:'',use20:true,hideShort:false};
 const cardsEl=document.getElementById('cards');
-const cities=[...new Set(HOMES.map(h=>h.city))].sort();
-cities.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;document.getElementById('city').appendChild(o)});
+[...new Set(HOMES.map(h=>h.city))].sort().forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;document.getElementById('city').appendChild(o)});
 document.getElementById('statCount').textContent=HOMES.length;
-
-function photos(h){return h.ph.map((id,i)=>z(id,h.sz?h.sz[i]:undefined))}
-
+const photos=h=>h.ph.map((id,i)=>z(id,h.sz?h.sz[i]:undefined));
+function badges(h){const t=T(),b=[];
+  if(h.t==='new')b.push(`<span class="badge new">${t.bNew}</span>`);
+  if(h.short)b.push(`<span class="badge short">${t.bShort}</span>`);
+  if(h.inc)b.push(`<span class="badge inc">${inc(h.inc)}</span>`);return b.join('')}
 function render(){
+  const t=T();
   const list=HOMES.map((h,i)=>({h,i,p:payment(h,state.use20)}))
-    .filter(x=>x.p.total<=state.max)
-    .filter(x=>state.type==='all'||x.h.t===state.type)
-    .filter(x=>x.h.bd>=state.beds)
-    .filter(x=>!state.city||x.h.city===state.city)
-    .filter(x=>!(state.hideShort&&x.h.short))
-    .sort((a,b)=>a.p.total-b.p.total);
-  document.getElementById('count').innerHTML=`${list.length} home${list.length===1?'':'s'} <span>at or under ${$(state.max)}/month · sorted by payment</span>`;
+    .filter(x=>x.p.total<=state.max).filter(x=>state.type==='all'||x.h.t===state.type)
+    .filter(x=>x.h.bd>=state.beds).filter(x=>!state.city||x.h.city===state.city)
+    .filter(x=>!(state.hideShort&&x.h.short)).sort((a,b)=>a.p.total-b.p.total);
+  document.getElementById('count').innerHTML=t.count(list.length,$(state.max));
   document.getElementById('empty').hidden=list.length>0;
-  cardsEl.innerHTML=list.map(({h,i,p})=>{
-    const b=[];
-    if(h.t==='new')b.push('<span class="badge new">✨ New · $20K eligible</span>');
-    if(h.short)b.push('<span class="badge short">Short sale</span>');
-    if(h.inc)b.push(`<span class="badge inc">${h.inc}</span>`);
-    const img=photos(h)[0];
-    return `<article class="card" tabindex="0" data-i="${i}" aria-label="${h.addr}, ${h.city}">
-      <div class="ph"><img loading="lazy" src="${img}" alt="${h.addr}, ${h.city}" onerror="this.remove()">
-        <div class="badges">${b.join('')}</div><span class="photocount">📷 ${h.ph.length} photos</span></div>
+  cardsEl.innerHTML=list.map(({h,i,p})=>`<article class="card" tabindex="0" data-i2="${i}" aria-label="${h.addr}, ${h.city}">
+      <div class="ph"><img loading="lazy" src="${photos(h)[0]}" alt="${h.addr}, ${h.city}" onerror="this.remove()">
+        <div class="badges">${badges(h)}</div><span class="photocount">📷 ${h.ph.length} ${t.photos}</span></div>
       <div class="cb">
-        <div class="pay"><b>${$(p.total)}</b><span>/mo est.</span></div>
-        <div class="price"><strong>${$(h.price)}</strong> · $0 down${p.down?` · <span class="save20">+$20K Utah help applied</span>`:''}</div>
+        <div class="pay"><b>${$(p.total)}</b><span>${t.mo}</span></div>
+        <div class="price"><strong>${$(h.price)}</strong> · ${t.down0}${p.down?` · <span class="save20">${t.applied}</span>`:''}</div>
         <div class="addr">${h.addr}</div>
-        <div class="city">${h.city} · ${h.area}</div>
-        <div class="facts"><span>🛏 ${h.bd} bd</span><span>🛁 ${h.ba} ba</span><span>📐 ${h.sf.toLocaleString()} sf</span><span>${h.type==='House'?'🏠':'🏘'} ${h.type}</span></div>
-      </div></article>`;
-  }).join('');
+        <div class="city">${h.city} · ${area(h.area)}</div>
+        <div class="facts"><span>🛏 ${h.bd} ${t.bd}</span><span>🛁 ${h.ba} ${t.ba}</span><span>📐 ${h.sf.toLocaleString('en-US')} ${t.sf}</span><span>${h.type==='House'?'🏠':'🏘'} ${ty(h.type)}</span></div>
+      </div></article>`).join('');
 }
 
 /* ---------- Controls ---------- */
-const budget=document.getElementById('budget');
-budget.addEventListener('input',e=>{state.max=+e.target.value;document.getElementById('budgetOut').textContent=$(state.max);render()});
-document.querySelectorAll('#typeSeg button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');state.type=b.dataset.v;render()}));
+document.getElementById('budget').addEventListener('input',e=>{state.max=+e.target.value;document.getElementById('budgetOut').textContent=$(state.max);render()});
+document.querySelectorAll('#typeSeg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');state.type=b.dataset.v;render()}));
 document.getElementById('beds').addEventListener('change',e=>{state.beds=+e.target.value;render()});
 document.getElementById('city').addEventListener('change',e=>{state.city=e.target.value;render()});
 document.getElementById('use20').addEventListener('change',e=>{state.use20=e.target.checked;render()});
 document.getElementById('hideShort').addEventListener('change',e=>{state.hideShort=e.target.checked;render()});
-cardsEl.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openModal(+c.dataset.i)});
-cardsEl.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)openModal(+c.dataset.i)}});
+cardsEl.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openModal(+c.dataset.i2)});
+cardsEl.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)openModal(+c.dataset.i2)}});
 
-/* ---------- Favorites (light, per browser) ---------- */
+/* ---------- Favorites ---------- */
 let favs=[];try{favs=JSON.parse(localStorage.getItem('belinhaFavs')||'[]')}catch(e){}
 function saveFavs(){try{localStorage.setItem('belinhaFavs',JSON.stringify(favs))}catch(e){};updateText()}
-function updateText(){
+function updateText(){const t=T();
   const names=favs.map(i=>HOMES[i]&&`${HOMES[i].addr}, ${HOMES[i].city}`).filter(Boolean);
-  const body=names.length?`Hi Cristian! These are the homes I liked:\n${names.join('\n')}`:'Hi Cristian! I looked at the homes and I would like to talk.';
-  document.getElementById('textBtn').href='sms:+18017194237?&body='+encodeURIComponent(body);
-  document.getElementById('textBtn').textContent=names.length?`💬 Text me my ${names.length} favorite${names.length>1?'s':''}`:'💬 Text me my favorites';
+  const btn=document.getElementById('textBtn');
+  btn.href='sms:+18017194237?&body='+encodeURIComponent(names.length?t.smsFav(names.join('\n')):t.smsNone);
+  btn.textContent=names.length?t.textN(names.length):t.textFav;
 }
 
-/* ---------- Modal / gallery ---------- */
-let cur=null,ix=0;
-function openModal(i){
-  cur=HOMES[i];ix=0;const p=payment(cur,state.use20);const isFav=favs.includes(i);
+/* ---------- Modal ---------- */
+let cur=null,ci=0,ix=0;
+window.openModal=function(i){
+  cur=HOMES[i];ci=i;ix=0;const p=payment(cur,state.use20),t=T();
   document.getElementById('mDet').innerHTML=`
-    <div class="badges" style="position:static">${cur.t==='new'?'<span class="badge new">✨ New · $20K eligible</span>':''}${cur.short?'<span class="badge short">Short sale</span>':''}${cur.inc?`<span class="badge inc">${cur.inc}</span>`:''}</div>
+    <div class="badges" style="position:static">${badges(cur)}</div>
     <h3>${cur.addr}</h3>
-    <div class="city">${cur.city} · ${cur.area}</div>
-    <div class="facts" style="margin:0;border:0;padding:0"><span>🛏 ${cur.bd} bd</span><span>🛁 ${cur.ba} ba</span><span>📐 ${cur.sf.toLocaleString()} sf</span></div>
-    <p class="why">${cur.why}</p>
+    <div class="city">${cur.city} · ${area(cur.area)}</div>
+    <div class="facts" style="margin:0;border:0;padding:0"><span>🛏 ${cur.bd} ${t.bd}</span><span>🛁 ${cur.ba} ${t.ba}</span><span>📐 ${cur.sf.toLocaleString('en-US')} ${t.sf}</span></div>
+    <p class="why">${why(cur)}</p>
     <div class="brk">
-      <div><span>Price</span><b>${$(cur.price)}</b></div>
-      <div><span>Down payment (VA)</span><b>$0</b></div>
-      ${p.down?`<div><span>Utah $20K help applied</span><b style="color:var(--green)">−$20,000</b></div>`:''}
-      <div><span>Principal &amp; interest</span><span>${$(p.pi)}</span></div>
-      <div><span>Property tax (est.)</span><span>${$(p.tax)}</span></div>
-      <div><span>Home insurance (est.)</span><span>${$(p.ins)}</span></div>
-      <div><span>HOA${cur.hoaEst?' (est.)':''}</span><span>${cur.hoa?$(cur.hoa):'None'}</span></div>
-      <div class="tot"><span>Estimated monthly</span><span>${$(p.total)}</span></div>
+      <div><span>${t.price}</span><b>${$(cur.price)}</b></div>
+      <div><span>${t.downVA}</span><b>$0</b></div>
+      ${p.down?`<div><span>${t.help}</span><b style="color:var(--green)">−$20,000</b></div>`:''}
+      <div><span>${t.pi}</span><span>${$(p.pi)}</span></div>
+      <div><span>${t.tax}</span><span>${$(p.tax)}</span></div>
+      <div><span>${t.ins}</span><span>${$(p.ins)}</span></div>
+      <div><span>${cur.hoaEst?t.hoaEst:t.hoa}</span><span>${cur.hoa?$(cur.hoa):t.none}</span></div>
+      <div class="tot"><span>${t.total}</span><span>${$(p.total)}</span></div>
     </div>
     <div class="mactions">
-      <button class="pill" id="favBtn" onclick="toggleFav(${i})">${isFav?'❤️ Saved':'🤍 Save to favorites'}</button>
-      <a class="btn2" href="${cur.url}" target="_blank" rel="noopener">See all photos ↗</a>
+      <button class="pill" id="favBtn">${favs.includes(i)?t.saved:t.save}</button>
+      <a class="btn2" href="${cur.url}" target="_blank" rel="noopener">${t.allPhotos}</a>
     </div>`;
+  document.getElementById('favBtn').onclick=()=>{const k=favs.indexOf(ci);k>-1?favs.splice(k,1):favs.push(ci);saveFavs();document.getElementById('favBtn').textContent=favs.includes(ci)?T().saved:T().save};
   drawImg();document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden';
-}
-function toggleFav(i){const k=favs.indexOf(i);k>-1?favs.splice(k,1):favs.push(i);saveFavs();document.getElementById('favBtn').textContent=favs.includes(i)?'❤️ Saved':'🤍 Save to favorites'}
-function drawImg(){const ps=photos(cur);document.getElementById('mImg').src=ps[ix].replace('-cc_ft_576','-cc_ft_960');document.getElementById('mImg').alt=cur.addr+' photo '+(ix+1);
+};
+function drawImg(){const ps=photos(cur);const im=document.getElementById('mImg');im.src=ps[ix];im.alt=cur.addr+' '+(ix+1);
   document.getElementById('mDots').innerHTML=ps.map((_,k)=>`<i class="${k===ix?'on':''}"></i>`).join('')}
-function step(d){const n=cur.ph.length;ix=(ix+d+n)%n;drawImg()}
-function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
+window.step=function(d){const n=cur.ph.length;ix=(ix+d+n)%n;drawImg()};
+window.closeModal=function(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''};
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(!document.getElementById('modal').classList.contains('open'))return;if(e.key==='Escape')closeModal();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-let tx=0;document.querySelector('.gal').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-document.querySelector('.gal').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)step(d<0?1:-1)});
+let tx=0;const gal=document.querySelector('.gal');
+gal.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+gal.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)step(d<0?1:-1)});
 
-/* ---------- Intro + hero photo ---------- */
-// Drop a photo named hero.jpg next to this file to use it as the opening image.
-(function(){const h=document.getElementById('heroPhoto');const set=u=>{h.style.setProperty('--hero-img',"url('"+u+"')");h.classList.add('has-img')};const im=new Image();im.onload=()=>set('hero.jpg');im.onerror=()=>set('../assets/home-exterior-1.webp');im.src='hero.jpg'})();
+/* ---------- Intro: draw the house, fill it with their photo, open into the page ---------- */
+const intro=document.getElementById('intro');
+const sp=document.getElementById('sparks');
+for(let k=0;k<18;k++){const i=document.createElement('i');i.style.left=(30+Math.random()*40)+'%';i.style.top=(30+Math.random()*30)+'%';i.style.animationDelay=(Math.random()*3)+'s';sp.appendChild(i)}
+let introDone=false,timers=[];
+function setPhoto(u){
+  document.getElementById('introPhoto').style.backgroundImage=`url('${u}')`;
+  const h=document.getElementById('heroPhoto');h.style.setProperty('--hero-img',`url('${u}')`);h.classList.add('has-img');
+}
+window.endIntro=function(){
+  if(introDone)return;introDone=true;timers.forEach(clearTimeout);
+  intro.classList.add('show','open');
+  setTimeout(()=>intro.classList.add('done'),700);
+  document.querySelectorAll('.hero .reveal').forEach((el,k)=>setTimeout(()=>el.classList.add('in'),900+k*140));
+};
+function startIntro(){
+  timers.push(setTimeout(()=>intro.classList.add('show'),1100));
+  timers.push(setTimeout(()=>intro.classList.add('open'),4300));
+  timers.push(setTimeout(()=>{intro.classList.add('done');introDone=true;document.querySelectorAll('.hero .reveal').forEach((el,k)=>setTimeout(()=>el.classList.add('in'),300+k*140))},5000));
+}
+const fam=new Image();
+fam.onload=()=>{setPhoto(FAMILY);startIntro()};
+fam.onerror=()=>{setPhoto(FALLBACK);startIntro()};
+fam.src=FAMILY;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)endIntro();
+
 (function(){const im=new Image();im.onload=()=>{document.getElementById('headshot').innerHTML='<img src="../assets/cristian-millan-portrait.webp" alt="Cristian Millan">'};im.src='../assets/cristian-millan-portrait.webp'})();
-let introDone=false;
-function endIntro(){if(introDone)return;introDone=true;document.getElementById('intro').classList.add('done');document.querySelectorAll('.hero .reveal').forEach((el,k)=>setTimeout(()=>el.classList.add('in'),150+k*140))}
-setTimeout(endIntro,3300);
 
 /* ---------- Scroll reveals ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('section .reveal').forEach(el=>io.observe(el));
 const fab=document.getElementById('fab');
-window.addEventListener('scroll',()=>{const y=window.scrollY,h=document.getElementById('homes');fab.classList.toggle('show',y>window.innerHeight*0.9&&(y<h.offsetTop-200||y>h.offsetTop+h.offsetHeight))},{passive:true});
+window.addEventListener('scroll',()=>{const y=window.scrollY,h=document.getElementById('homes');fab.classList.toggle('show',y>innerHeight*.9&&(y<h.offsetTop-200||y>h.offsetTop+h.offsetHeight))},{passive:true});
 
-render();updateText();
+applyLang();
+}
 </script>
 </body>
 </html>
